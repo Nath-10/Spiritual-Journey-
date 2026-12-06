@@ -1,0 +1,52 @@
+/* Ticket proportions follow the physical design (about 2.6 : 1). Sizes use container units so it scales. */
+.ticket-scroll { overflow-x: auto; margin: 0 0 1.5rem; }
+.ticket { container-type: inline-size; display: grid; grid-template-columns: 36% 64%; aspect-ratio: 2576 / 992; min-width: 760px; width: 100%; border-radius: 6px; overflow: hidden; box-shadow: 0 6px 24px rgba(11,42,91,.2); font-family: 'Noto Sans Ethiopic', var(--font-body); -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
+
+/* ----- stub (left) ----- */
+.tk-stub { position: relative; padding: 3.5cqw 3cqw; color: #fff8e6; border-right: 2px dashed rgba(0,0,0,.35);
+  background:
+    repeating-linear-gradient(45deg, rgba(160,110,30,.10) 0 6px, transparent 6px 14px),
+    repeating-linear-gradient(-45deg, rgba(160,110,30,.10) 0 6px, transparent 6px 14px),
+    linear-gradient(160deg, #f1cf86, #e4b865); }
+.tk-org { font-weight: 700; font-size: 2.3cqw; line-height: 1.25; text-align: center; color: #fff; text-shadow: 0 1px 3px rgba(120,80,10,.6); width: 78%; margin: 0; }
+.tk-logo { position: absolute; top: 1.2cqw; right: 1.6cqw; width: 4.2cqw; height: 4.2cqw; border-radius: 50%; object-fit: cover; }
+.tk-fields { margin: 4.5cqw 0 0; display: grid; gap: 1.1cqw; }
+.tk-fields > div { display: flex; align-items: flex-end; gap: .8cqw; }
+.tk-fields dt { font-weight: 700; font-size: 2cqw; white-space: nowrap; color: #fff; text-shadow: 0 1px 3px rgba(120,80,10,.6); }
+.tk-fields dd { margin: 0; flex: 1; min-height: 2.8cqw; border-bottom: .25cqw solid #fff; font-size: 1.7cqw; font-weight: 600; color: #4a2f05; padding: 0 .5cqw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ----- main (right) ----- */
+.tk-main { position: relative; padding: 2.4cqw 3.5cqw 2cqw; color: #fff; display: flex; flex-direction: column; align-items: center;
+  background:
+    linear-gradient(90deg, #04202b 0%, #04202bcc 18%, rgba(4,32,43,.35) 60%, rgba(4,32,43,.2) 100%),
+    url('/ticket-bg.jpg') center / cover no-repeat,
+    linear-gradient(135deg, #04202b, #153a5c 60%, #2a4f73); }
+.tk-logo-main { position: static; margin: 3cqw 0 0; width: 4.3cqw; height: 4.3cqw; }
+.tk-orgline { position: absolute; top: 1.8cqw; left: 0; right: 0; text-align: center; font-size: 1.6cqw; letter-spacing: .9cqw; }
+.tk-title { margin-top: 3.6cqw; padding: 1cqw 3cqw; font-weight: 700; font-size: 3.3cqw; color: #ffef00; border: .25cqw solid rgba(255,255,255,.55); border-radius: 3cqw; background: rgba(255,255,255,.18); backdrop-filter: blur(2px); white-space: nowrap; }
+.tk-info { margin: 0; align-self: flex-start; margin-top: 6cqw; display: grid; gap: .9cqw; }
+.tk-info > div { display: grid; grid-template-columns: 11.5cqw 1fr; align-items: baseline; }
+.tk-info dt { color: #ffef00; font-weight: 700; font-size: 2.1cqw; }
+.tk-info dd { margin: 0; font-weight: 700; font-size: 2.1cqw; }
+.tk-price { position: absolute; right: 3cqw; bottom: 7.5cqw; text-align: center; }
+.tk-price span { display: block; color: #ffef00; font-weight: 700; font-size: 2.2cqw; }
+.tk-price b { font-size: 2.1cqw; }
+.tk-no { margin-top: auto; align-self: flex-start; display: flex; align-items: baseline; gap: .6cqw; font-weight: 700; font-size: 2.3cqw; }
+.tk-stub .tk-no { position: absolute; left: 7cqw; bottom: 1cqw; margin: 0; color: #fff; text-shadow: 0 1px 3px rgba(120,80,10,.6); }
+.tk-no b { min-width: 9cqw; border-bottom: .25cqw solid currentColor; text-align: center; font-variant-numeric: tabular-nums; }
+.tk-no-main { position: absolute; left: 50%; bottom: 1.8cqw; transform: translateX(-30%); margin: 0; }
+
+/* ----- page helpers ----- */
+.narrow-card { width: min(760px, 100%); margin: 0 auto; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 480px) { .field-row { grid-template-columns: 1fr; } }
+
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  body:has(.ticket-print-area) * { visibility: hidden; }
+  body:has(.ticket-print-area) .ticket-print-area,
+  body:has(.ticket-print-area) .ticket-print-area * { visibility: visible; }
+  body:has(.ticket-print-area) .ticket-print-area { position: absolute; left: 0; top: 0; width: 100%; }
+  .ticket { box-shadow: none; min-width: 0; border-radius: 0; margin-bottom: 6mm; }
+  .no-print { display: none !important; }
+}

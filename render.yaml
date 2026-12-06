@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: spiritual-journey-booking
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PAYMENT_MODE
+        value: chapa
+      - key: AUTO_SEED
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: CHAPA_SECRET_KEY
+        sync: false
+      - key: CHAPA_WEBHOOK_SECRET
+        generateValue: true
+      - key: ADMIN_NAME
+        value: Fellowship Admin
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: MANUAL_BANK_NAME
+        value: Commercial Bank of Ethiopia
+      - key: MANUAL_BANK_ACCOUNT
+        sync: false
+      - key: MANUAL_BANK_HOLDER
+        value: ቅድስተ ማርያም ግቢ ጉባኤ
+      - key: MANUAL_TELEBIRR
+        sync: false
