@@ -133,7 +133,8 @@ export default function AdminJourneySettings() {
                 <label className="field"><span>Org line 1</span><input value={form.ticket?.orgLine1 || ''} onChange={setTicket('orgLine1')} /></label>
                 <label className="field"><span>Org line 2</span><input value={form.ticket?.orgLine2 || ''} onChange={setTicket('orgLine2')} /></label>
               </div>
-              <label className="field"><span>Ticket title</span><input value={form.ticket?.title || ''} onChange={setTicket('title')} /></label>
+              <label className="field"><span>Ticket title (first line, yellow)</span><input value={form.ticket?.title || ''} onChange={setTicket('title')} /></label>
+              <label className="field"><span>Ticket subtitle (second line, white - optional)</span><input value={form.ticket?.subtitle || ''} onChange={setTicket('subtitle')} /></label>
               <label className="field"><span>Departure place</span><input value={form.ticket?.departurePlace || ''} onChange={setTicket('departurePlace')} /></label>
               <div className="field-row">
                 <label className="field"><span>Departure time</span><input value={form.ticket?.departureTime || ''} onChange={setTicket('departureTime')} /></label>
@@ -143,6 +144,9 @@ export default function AdminJourneySettings() {
                 <label className="field"><span>Travel date</span><input value={form.ticket?.travelDate || ''} onChange={setTicket('travelDate')} /></label>
                 <label className="field"><span>Price text</span><input value={form.ticket?.priceText || ''} onChange={setTicket('priceText')} /></label>
               </div>
+              <label className="field"><span>Contact phones on ticket (one per line, max 3)</span>
+                <textarea rows="3" value={form.ticket?.contactPhones || ''} onChange={setTicket('contactPhones')} maxLength={80} />
+              </label>
             </div>
           </details>
 

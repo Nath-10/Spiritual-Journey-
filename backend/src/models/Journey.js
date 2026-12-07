@@ -26,11 +26,13 @@ const journeySchema = new mongoose.Schema(
       orgLine1: { type: String, trim: true },
       orgLine2: { type: String, trim: true },
       title: { type: String, trim: true },
+      subtitle: { type: String, trim: true },
       departurePlace: { type: String, trim: true },
       departureTime: { type: String, trim: true },
       returnTime: { type: String, trim: true },
       travelDate: { type: String, trim: true },
       priceText: { type: String, trim: true },
+      contactPhones: { type: String, trim: true }, // one phone number per line (or comma separated)
     },
     bookingOpen: { type: Boolean, default: true },
   },
